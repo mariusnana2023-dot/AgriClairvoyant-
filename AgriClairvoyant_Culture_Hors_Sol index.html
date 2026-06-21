@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriClairvoyant - Culture Hors Sol Burkina Faso</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5;color:#222}
+header{background:#2f6b3b;color:white;padding:30px;text-align:center}
+nav{background:#1f4d29;padding:10px;text-align:center}
+nav a{color:white;margin:0 10px;text-decoration:none}
+section{padding:20px;max-width:1000px;margin:auto}
+.card{background:white;padding:15px;margin:10px 0;border-radius:8px}
+button{background:#c4682a;color:white;border:none;padding:10px 15px;cursor:pointer}
+input{padding:10px;margin:5px;width:100%;max-width:400px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #ccc;padding:8px}
+footer{background:#222;color:white;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+<h1>AgriClairvoyant</h1>
+<h2>Formation Complète en Culture Hors Sol au Burkina Faso</h2>
+<p>WhatsApp : 76152804 | Email : mariusnana2023@gmail.com</p>
+</header>
+
+<nav>
+<a href="#modules">Modules</a>
+<a href="#inscription">Inscription</a>
+<a href="#quiz">Quiz</a>
+<a href="#certificat">Certificat</a>
+</nav>
+
+<section id="modules">
+<h2>Les 8 Modules</h2>
+<div class="card">1. Fondements de la culture hors sol</div>
+<div class="card">2. Gestion de l'eau et des nutriments</div>
+<div class="card">3. Substrats adaptés au Sahel</div>
+<div class="card">4. Systèmes et installations</div>
+<div class="card">5. Cultures prioritaires au Burkina Faso</div>
+<div class="card">6. Protection sanitaire</div>
+<div class="card">7. Énergie solaire et autonomie</div>
+<div class="card">8. Commercialisation et modèle économique</div>
+</section>
+
+<section id="inscription">
+<h2>Inscription</h2>
+<form id="form">
+<input id="nom" placeholder="Nom complet" required>
+<input id="telephone" placeholder="Téléphone" required>
+<input id="email" type="email" placeholder="Email" required>
+<button type="submit">S'inscrire</button>
+</form>
+
+<h3>Liste des apprenants</h3>
+<button onclick="exportData()">Exporter JSON</button>
+<table>
+<thead><tr><th>Nom</th><th>Téléphone</th><th>Email</th></tr></thead>
+<tbody id="liste"></tbody>
+</table>
+</section>
+
+<section id="quiz">
+<h2>Quiz</h2>
+<p>La culture hors sol utilise principalement :</p>
+<label><input type="radio" name="q1" value="0"> Le sol traditionnel</label><br>
+<label><input type="radio" name="q1" value="1"> Une solution nutritive</label><br><br>
+<button onclick="corrigerQuiz()">Valider</button>
+<p id="resultatQuiz"></p>
+</section>
+
+<section id="certificat">
+<h2>Certificat</h2>
+<input id="nomCertificat" placeholder="Nom du participant">
+<button onclick="genererCertificat()">Générer le certificat</button>
+<div id="zoneCertificat"></div>
+</section>
+
+<footer>
+AgriClairvoyant © 2026 - Formation Culture Hors Sol Burkina Faso
+</footer>
+
+<script>
+function charger(){
+ let data=JSON.parse(localStorage.getItem('agriclairvoyant')||'[]');
+ let tbody=document.getElementById('liste');
+ tbody.innerHTML='';
+ data.forEach(x=>{
+   tbody.innerHTML+=`<tr><td>${x.nom}</td><td>${x.telephone}</td><td>${x.email}</td></tr>`;
+ });
+}
+charger();
+
+document.getElementById('form').addEventListener('submit',function(e){
+ e.preventDefault();
+ let data=JSON.parse(localStorage.getItem('agriclairvoyant')||'[]');
+ data.push({
+  nom:nom.value,
+  telephone:telephone.value,
+  email:email.value
+ });
+ localStorage.setItem('agriclairvoyant',JSON.stringify(data));
+ alert('Inscription enregistrée');
+ this.reset();
+ charger();
+});
+
+function exportData(){
+ let data=localStorage.getItem('agriclairvoyant')||'[]';
+ let blob=new Blob([data],{type:'application/json'});
+ let a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='inscriptions.json';
+ a.click();
+}
+
+function corrigerQuiz(){
+ let r=document.querySelector('input[name=q1]:checked');
+ if(!r){alert('Choisissez une réponse');return;}
+ document.getElementById('resultatQuiz').innerText =
+ r.value==='1' ? 'Bravo ! Bonne réponse.' : 'Réponse incorrecte.';
+}
+
+function genererCertificat(){
+ let nom=document.getElementById('nomCertificat').value;
+ if(!nom){alert('Entrez un nom');return;}
+ document.getElementById('zoneCertificat').innerHTML=`
+ <div style="background:white;border:3px solid #2f6b3b;padding:20px;margin-top:15px">
+ <h2>Certificat de Réussite</h2>
+ <p>Décerné à <b>${nom}</b></p>
+ <p>Pour avoir suivi la formation Culture Hors Sol au Burkina Faso.</p>
+ <p>Signé : Marius Nana</p>
+ </div>`;
+}
+</script>
+</body>
+</html>
